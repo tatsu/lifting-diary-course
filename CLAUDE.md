@@ -2,6 +2,12 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## IMPORTANT: Docs-First Policy
+
+Before generating any code, Claude Code MUST first check the `/docs` directory for relevant documentation files and follow the guidance found there. The `/docs` directory contains project-specific instructions, patterns, and constraints that take precedence over general conventions.
+
+- /docs/ui.md
+
 ## Commands
 
 ```bash
