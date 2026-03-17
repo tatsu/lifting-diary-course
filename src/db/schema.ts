@@ -48,9 +48,14 @@ export const exercisesRelations = relations(exercises, ({ many }) => ({
   workoutExercises: many(workoutExercises),
 }));
 
-export const workoutExercisesRelations = relations(workoutExercises, ({ one }) => ({
+export const workoutExercisesRelations = relations(workoutExercises, ({ one, many }) => ({
   workout: one(workouts, { fields: [workoutExercises.workoutId], references: [workouts.id] }),
   exercise: one(exercises, { fields: [workoutExercises.exerciseId], references: [exercises.id] }),
+  sets: many(sets),
+}));
+
+export const setsRelations = relations(sets, ({ one }) => ({
+  workoutExercise: one(workoutExercises, { fields: [sets.workoutExerciseId], references: [workoutExercises.id] }),
 }));
 
 export type Exercise = typeof exercises.$inferSelect;
