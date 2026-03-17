@@ -4,9 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## IMPORTANT: Docs-First Policy
 
-Before generating any code, Claude Code MUST first check the `/docs` directory for relevant documentation files and follow the guidance found there. The `/docs` directory contains project-specific instructions, patterns, and constraints that take precedence over general conventions.
+Before generating any code, Claude Code MUST first check the `/docs` directory for relevant documentation files and follow the guidance found there. The `/docs` directory contains project-specific instructions, patterns, and constraints that take precedence over general conventions:
 
 - /docs/ui.md
+- /docs/data-fetching.md
 
 ## Commands
 
@@ -24,8 +25,15 @@ No test runner is configured yet.
 - **React 19**
 - **TypeScript**
 - **Tailwind CSS v4** (via `@tailwindcss/postcss`)
-- **Geist** font (sans + mono) via `next/font/google`
+- **Roboto** font (sans) via `next/font/google`
 
 ## Structure
 
-This is a fresh Next.js scaffold — a lifting diary app in early development. All application code lives under `src/app/`. The entry point is `src/app/page.tsx`; the root layout (fonts, metadata, global CSS) is `src/app/layout.tsx`.
+This is a lifting diary app in early development. Key directories:
+
+- `src/app/` — Next.js App Router pages and layouts. Entry point: `src/app/page.tsx`; root layout: `src/app/layout.tsx`
+- `src/components/` — shared UI components (shadcn/ui wrappers and custom components)
+- `src/data/` — data fetching helpers
+- `src/db/` — Drizzle ORM schema and database client
+- `src/lib/` — utility functions
+- `src/middleware.ts` — Clerk authentication middleware

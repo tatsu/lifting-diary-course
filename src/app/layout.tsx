@@ -20,10 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${roboto.variable} antialiased`}
-      >
+    <html lang="en" className={`${roboto.variable} antialiased`}>
+      <body>
         <ClerkProvider>
           <header className="flex justify-end">
             <Show when="signed-out">
