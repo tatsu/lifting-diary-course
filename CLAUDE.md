@@ -8,6 +8,8 @@ Before generating any code, Claude Code MUST first check the `/docs` directory f
 
 - /docs/ui.md
 - /docs/data-fetching.md
+- /docs/auth.md
+- /docs/data-mutations.md
 
 ## Commands
 
