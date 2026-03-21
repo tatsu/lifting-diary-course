@@ -24,3 +24,15 @@ export async function getWorkoutsForDate(date: string) {
 }
 
 export type WorkoutWithDetails = Awaited<ReturnType<typeof getWorkoutsForDate>>[number];
+
+export async function createWorkout(params: { name?: string; date: Date }) {
+  const { userId } = await auth();
+  if (!userId) throw new Error("Unauthorized");
+
+  const [workout] = await db
+    .insert(workouts)
+    .values({ userId, name: params.name, date: params.date.toISOString().slice(0, 10) })
+    .returning();
+
+  return workout;
+}
